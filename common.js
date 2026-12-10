@@ -81,7 +81,8 @@ function renderProfile(p, { preview = false } = {}) {
 
   const fileHtml = files.map((f, i) => {
     const fname = f.name || decodeURIComponent(f.url.split('/').pop());
-    const ext = (fname.split('.').pop() || 'file').slice(0, 4).toUpperCase();
+    const extOf = (n) => { const m = String(n).match(/\.([a-z0-9]{1,4})$/i); return m ? m[1].toUpperCase() : ''; };
+    const ext = extOf(decodeURIComponent(f.url.split(/[?#]/)[0].split('/').pop())) || extOf(fname) || 'FILE';
     return `<div class="pf-file">
       <span class="ext">${esc(ext)}</span>
       <div class="pf-file-meta"><b>${esc(fname)}</b><small data-asset="${i}">${esc(f.size || '')}</small></div>
