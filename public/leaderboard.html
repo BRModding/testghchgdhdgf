@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0e0d12">
+<title>Top pages · {{SITE}}</title>
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="/"><span class="logo-mark"><i></i><i></i><i></i></span>{{SITE}}</a>
+  <nav class="nav-links"><a href="/#plans">Plans</a><a id="nav-auth" href="/login">Log in</a></nav>
+</div></header>
+<main class="wrap" style="max-width:760px">
+  <section class="block" style="padding-top:50px">
+    <div class="eyebrow">Leaderboard</div>
+    <h2 class="title">Top 100 pages by views.</h2>
+    <p class="muted">Views count one visitor once a day. Bots and owners don’t count.</p>
+    <div class="board" id="board"><div class="empty">Loading…</div></div>
+  </section>
+</main>
+<footer class="site"><div class="wrap"><span>© <span id="yr"></span> {{SITE}}</span>
+  <nav><a href="/">Home</a><a href="/rules">Rules</a></nav></div></footer>
+<script src="/common.js"></script>
+<script>api('/api/top?limit=100').then((r) => renderBoard($('#board'), r)).catch(() => ($('#board').innerHTML = '<div class="empty">Couldn’t load.</div>'));</script>
+</body>
+</html>

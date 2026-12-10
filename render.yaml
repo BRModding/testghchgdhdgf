@@ -1,0 +1,21 @@
+# One-click deploy on Render: New + > Blueprint > pick this repo.
+services:
+  - type: web
+    name: bands
+    runtime: node
+    plan: starter          # a persistent disk needs a paid instance on Render
+    buildCommand: "true"   # no dependencies to install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: "22.13.0"
+      - key: DATA_DIR
+        value: /var/data
+      - key: SECURE_COOKIES
+        value: "1"
+      - key: SITE_NAME
+        value: bands
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 10

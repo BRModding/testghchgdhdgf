@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0e0d12">
+<title>Editor · {{SITE}}</title>
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="/"><span class="logo-mark"><i></i><i></i><i></i></span>{{SITE}}</a>
+  <nav class="nav-links" style="align-items:center">
+    <span class="save-state" id="save">All changes saved</span>
+    <a id="view-link" href="#" target="_blank" class="btn-ghost">View page ↗</a>
+    <button class="btn-ghost" id="copy-link">Copy link</button>
+    <a href="#" id="logout">Log out</a>
+  </nav>
+</div></header>
+
+<main class="wrap dash">
+  <div>
+    <div class="panel">
+      <h2>Profile <span class="badges" id="badges" style="margin:0"></span></h2>
+      <p class="muted">Your page: <a id="page-url" class="mono" target="_blank"></a></p>
+      <div class="av-edit">
+        <div class="av" id="av"></div>
+        <div style="display:grid;gap:8px">
+          <div><button class="btn-ghost" id="av-up">Upload photo</button> <button class="btn-ghost" id="av-del" hidden>Remove</button></div>
+          <small class="muted">PNG/JPG/WebP up to 2 MB. GIF with Plus. No photo? Your emoji is used.</small>
+          <input type="file" id="av-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+        </div>
+      </div>
+      <div class="row2">
+        <label class="field">Display name <input class="input" data-k="display" maxlength="40"></label>
+        <label class="field">Emoji <input class="input" data-k="emoji" maxlength="8" placeholder="🦊"></label>
+      </div>
+      <label class="field">Bio <textarea class="input" data-k="bio" rows="2" maxlength="280" placeholder="What do you make?"></textarea></label>
+    </div>
+
+    <div class="panel">
+      <h2>Files</h2>
+      <p class="muted" id="quota-text"></p>
+      <div class="meter"><i id="quota-bar" style="width:0"></i></div>
+      <div class="drop" id="drop" style="margin-top:14px">Drop files here or <u>browse</u><br><small id="up-progress"></small></div>
+      <input type="file" id="file-input" multiple hidden>
+      <div id="files"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Links</h2>
+      <p class="muted" id="links-text">Drag to reorder.</p>
+      <div id="links"></div>
+      <button class="btn-ghost" id="add-link">+ Add link</button>
+    </div>
+
+    <div class="panel">
+      <h2>Unlock link</h2>
+      <p class="muted">Ask visitors to open a link (like your channel) before your files and links show. It’s a nudge, not a hard lock.</p>
+      <label class="switch"><input type="checkbox" data-k="gate_on"> Turn on</label>
+      <div class="row2">
+        <label class="field">Link to open <input class="input" data-k="gate_url" placeholder="https://youtube.com/@you"></label>
+        <label class="field">Button text <input class="input" data-k="gate_label" maxlength="40" placeholder="Visit to unlock"></label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Look</h2>
+      <p class="muted">Theme and accent color.</p>
+      <div class="themes" id="themes">
+        <button data-theme="ink">Ink</button><button data-theme="midnight">Midnight</button>
+        <button data-theme="neon">Neon</button><button data-theme="paper">Paper</button>
+      </div>
+      <div class="swatches" id="swatches" style="margin-top:14px"></div>
+      <label class="field" style="margin-top:14px">Custom accent <input type="color" data-k="accent" style="width:60px;height:36px;border:0;background:none"></label>
+      <div id="css-wrap">
+        <label class="field"><span>Custom CSS <span class="plus">PLUS</span></span>
+          <textarea class="input mono" data-k="custom_css" rows="5" placeholder=".pf-link { border-radius: 0 }" spellcheck="false"></textarea>
+        </label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Account</h2>
+      <p class="muted">Deleting your account removes your page and every file. This can’t be undone.</p>
+      <button class="btn-ghost" id="del-acct" style="color:#ff6b81;border-color:#ff6b81">Delete account</button>
+    </div>
+  </div>
+
+  <aside class="preview-col">
+    <iframe class="preview" id="preview" title="Live preview"></iframe>
+  </aside>
+</main>
+<div class="toast" id="toast" hidden></div>
+<script src="/common.js"></script>
+<script src="/dashboard.js"></script>
+</body>
+</html>

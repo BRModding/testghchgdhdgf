@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0e0d12">
+<title>Log in · {{SITE}}</title>
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="/"><span class="logo-mark"><i></i><i></i><i></i></span>{{SITE}}</a>
+  <nav class="nav-links"><a href="/leaderboard">Top pages</a></nav>
+</div></header>
+<main class="auth">
+  <form class="card" id="form">
+    <h1 id="h">Welcome back</h1>
+    <p class="muted" id="sub" style="margin:0">Log in to edit your page.</p>
+    <div class="tabs"><a href="/login" id="t-login">Log in</a><a href="/signup" id="t-signup">Sign up</a></div>
+    <label class="field">Name
+      <input class="input mono" name="username" autocomplete="username" required maxlength="24" spellcheck="false">
+    </label>
+    <label class="field">Password
+      <input class="input" name="password" type="password" autocomplete="current-password" required minlength="8">
+    </label>
+    <p class="muted" id="rules-note" style="font-size:13px;margin:-4px 0 10px" hidden>By signing up you agree to the <a href="/rules">rules</a>.</p>
+    <div class="err" id="err" aria-live="polite"></div>
+    <button class="btn" style="width:100%" id="go">Log in</button>
+  </form>
+</main>
+<script src="/common.js"></script>
+<script>
+  const signup = location.pathname === '/signup';
+  const f = $('#form');
+  $(signup ? '#t-signup' : '#t-login').classList.add('on');
+  if (signup) {
+    document.title = document.title.replace('Log in', 'Sign up');
+    $('#h').textContent = 'Claim your page';
+    $('#sub').textContent = 'Your name becomes your link. Pick a good one.';
+    $('#go').textContent = 'Create my page';
+    f.password.autocomplete = 'new-password';
+    $('#rules-note').hidden = false;
+    const n = new URLSearchParams(location.search).get('name');
+    if (n) { f.username.value = n; f.password.focus(); } else f.username.focus();
+  } else f.username.focus();
+
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('#err').textContent = ''; $('#go').disabled = true;
+    try {
+      await api(signup ? '/api/signup' : '/api/login', { method: 'POST',
+        body: { username: f.username.value.trim(), password: f.password.value } });
+      location.href = '/dashboard';
+    } catch (err) { $('#err').textContent = err.message; $('#go').disabled = false; }
+  });
+</script>
+</body>
+</html>

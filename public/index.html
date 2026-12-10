@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0e0d12">
+<title>{{SITE}} — one page for everything you make</title>
+<meta name="description" content="Put your builds, downloads and socials on one page. Free to start.">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="/"><span class="logo-mark"><i></i><i></i><i></i></span>{{SITE}}</a>
+  <nav class="nav-links">
+    <a href="/leaderboard">Top pages</a>
+    <a class="hide-sm" href="/#plans">Plans</a>
+    <a class="hide-sm" href="{{DISCORD}}" target="_blank" rel="noopener">Discord</a>
+    <a id="nav-auth" href="/login">Log in</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="kicker"><b>●</b> <span id="k-live">built for modders &amp; makers</span></span>
+      <h1 class="big">Every build.<br>Every link.<br><em>One band.</em></h1>
+      <p class="lede">Grab a short page, drop in your downloads and socials, and hand out a single link — on Discord, in your bio, under every video.</p>
+      <form class="claim" data-claim>
+        <span><span class="host"></span>/</span>
+        <input name="name" placeholder="yourname" autocomplete="off" spellcheck="false" maxlength="24" aria-label="Choose your name">
+        <button class="btn" type="submit">Claim it</button>
+      </form>
+      <div class="claim-msg" aria-live="polite"></div>
+      <div class="stats">
+        <div><b id="s-creators">–</b><span>pages made</span></div>
+        <div><b id="s-files">–</b><span>files hosted</span></div>
+        <div><b id="s-views">–</b><span>real views</span></div>
+      </div>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <div class="bands-bg"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="phone">
+        <div class="av">🦊</div>
+        <h3>kitsune.dev</h3>
+        <p>VR mods, menus &amp; tools</p>
+        <div class="row"><span class="ext">APK</span>menu-v4.apk<small>48 MB</small></div>
+        <div class="row"><span class="ext">ZIP</span>cosmetics-pack.zip<small>12 MB</small></div>
+        <div class="row"><span class="ext" style="background:var(--b3)">↗</span>Join the Discord</div>
+        <div class="row"><span class="ext" style="background:#ff3b3b;color:#fff">▶</span>YouTube</div>
+      </div>
+      <div class="ping">⬇ menu-v4.apk</div>
+      <div class="ping p2">👀 +1 view</div>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <div class="eyebrow">How it works</div>
+    <h2 class="title">Live in about a minute.</h2>
+    <ol class="steps" style="padding:0">
+      <li style="--c:var(--b1)"><h3>Pick a name</h3><p>Your page lives at a short, memorable address.</p></li>
+      <li style="--c:var(--b2)"><h3>Fill it up</h3><p>Upload builds, add links, choose a look. Changes save as you type.</p></li>
+      <li style="--c:var(--b3)"><h3>Share one link</h3><p>Pin it everywhere. Update the page — the link never changes.</p></li>
+    </ol>
+  </section>
+
+  <section class="block" id="features">
+    <div class="eyebrow">What you get</div>
+    <h2 class="title">Small page. Lots inside.</h2>
+    <div class="grid3">
+      <div class="card"><div class="chip" style="--c:var(--b1)"></div><h3>File hosting</h3><p>Upload APKs, zips and tools. Each file gets a direct download link and its own counter.</p></div>
+      <div class="card"><div class="chip" style="--c:var(--b2)"></div><h3>Honest view counts</h3><p>One view per visitor per day. Bots, link previews and your own visits are skipped.</p></div>
+      <div class="card"><div class="chip" style="--c:var(--b3)"></div><h3>Unlock links</h3><p>Optionally ask visitors to check out your channel before your downloads appear.</p></div>
+      <div class="card"><div class="chip" style="--c:var(--b4)"></div><h3>Autosaving editor</h3><p>Edit on the left, watch your page update on the right. No publish button.</p></div>
+      <div class="card"><div class="chip" style="--c:var(--b5)"></div><h3>Themes &amp; colors</h3><p>Four themes, any accent color, a photo or emoji avatar. Plus unlocks custom CSS.</p></div>
+      <div class="card"><div class="chip" style="--c:var(--b1)"></div><h3>Member badges</h3><p>Every page gets a permanent member number. Early and popular pages earn extra badges.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="top">
+    <div class="eyebrow">Top pages</div>
+    <h2 class="title">Most-visited right now.</h2>
+    <div class="board" id="top-list"><div class="empty">Loading…</div></div>
+    <p style="margin-top:16px"><a href="/leaderboard" class="btn-ghost">Full leaderboard →</a></p>
+  </section>
+
+  <section class="block" id="plans">
+    <div class="eyebrow">Plans</div>
+    <h2 class="title">Free does most of it.</h2>
+    <div class="plans">
+      <div class="card plan">
+        <h3>Free</h3>
+        <p class="price">$0 <small>forever</small></p>
+        <ul>
+          <li><span class="q-free">1 GB</span> of file storage</li>
+          <li>Up to <span class="l-free">12</span> links</li>
+          <li>All four themes &amp; any accent color</li>
+          <li>Unlock links &amp; view counts</li>
+        </ul>
+        <a class="btn-ghost" href="/signup" style="width:100%;padding:12px">Start free</a>
+      </div>
+      <div class="card plan featured">
+        <span class="tag">Plus</span>
+        <h3>Plus</h3>
+        <p class="price"><span id="plus-price">$5</span> <small>one-time</small></p>
+        <ul>
+          <li><span class="q-plus">5 GB</span> of file storage</li>
+          <li>Up to <span class="l-plus">50</span> links</li>
+          <li>Custom CSS for your page</li>
+          <li>Animated GIF avatar &amp; Plus badge</li>
+        </ul>
+        <a class="btn" id="plus-btn" href="/signup" style="width:100%">Get Plus</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="eyebrow">FAQ</div>
+    <h2 class="title">Questions.</h2>
+    <details class="faq"><summary>Can I change my name later?</summary><p>Not yet — your name is your link, so pick one you like. You can change your display name anytime.</p></details>
+    <details class="faq"><summary>What can I upload?</summary><p>Your own builds, mods, tools and assets. No malware, nothing you don't have the right to share. See the <a href="/rules">rules</a>.</p></details>
+    <details class="faq"><summary>How are views counted?</summary><p>Each visitor counts once a day. We store a daily-rotating hash, never your visitors' IP addresses.</p></details>
+  </section>
+
+  <div class="cta">
+    <h2 class="title">Your name is probably still free.</h2>
+    <form class="claim" data-claim>
+      <span><span class="host"></span>/</span>
+      <input name="name" placeholder="yourname" autocomplete="off" spellcheck="false" maxlength="24" aria-label="Choose your name">
+      <button class="btn" type="submit">Claim it</button>
+    </form>
+    <div class="claim-msg" aria-live="polite"></div>
+  </div>
+</main>
+
+<footer class="site"><div class="wrap">
+  <a class="logo" href="/"><span class="logo-mark"><i></i><i></i><i></i></span>{{SITE}}</a>
+  <span>© <span id="yr"></span> {{SITE}}</span>
+  <nav><a href="/leaderboard">Top pages</a><a href="/#plans">Plans</a><a href="/rules">Rules</a><a href="{{DISCORD}}" target="_blank" rel="noopener">Discord</a></nav>
+</div></footer>
+<script src="/common.js"></script>
+<script src="/home.js"></script>
+</body>
+</html>
