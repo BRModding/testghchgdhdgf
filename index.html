@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0e0d12">
+<!-- Works out the site's base path (e.g. /testghchgdhdgf/ on GitHub Pages) so links work at any depth. -->
+<script>!function(){var h=location.hostname,s=location.pathname.split('/')[1]||'';window.BASE=/\.github\.io$/.test(h)&&s&&!/\.html$/.test(s)?'/'+s+'/':'/';document.write('<base href="'+BASE+'">')}()</script>
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css">
+<title>bands — one page for everything you make</title>
+<meta name="description" content="Put your builds, downloads and socials on one page.">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="./"><span class="logo-mark"><i></i><i></i><i></i></span><span data-site>bands</span></a>
+  <nav class="nav-links">
+    <a href="pages.html">All pages</a>
+    <a class="hide-sm" href="./#plans">Plus</a>
+    <a class="hide-sm" data-discord href="#" target="_blank" rel="noopener">Discord</a>
+    <a class="btn-sm" href="editor.html">Make a page</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="kicker"><b>●</b> built for modders &amp; makers</span>
+      <h1 class="big">Every build.<br>Every link.<br><em>One band.</em></h1>
+      <p class="lede">Grab a short page, drop in your downloads and socials, and hand out a single link — on Discord, in your bio, under every video.</p>
+      <form class="claim" id="claim">
+        <span><span id="host"></span></span>
+        <input name="name" placeholder="yourname" autocomplete="off" spellcheck="false" maxlength="24" aria-label="Choose your name">
+        <button class="btn" type="submit">Make it</button>
+      </form>
+      <div class="claim-msg" id="claim-msg" aria-live="polite"></div>
+      <div class="stats">
+        <div><b id="s-pages">–</b><span>pages</span></div>
+        <div><b id="s-files">–</b><span>files shared</span></div>
+        <div><b id="s-dl">–</b><span>downloads</span></div>
+      </div>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <div class="bands-bg"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="phone">
+        <div class="av">🦊</div>
+        <h3>kitsune.dev</h3>
+        <p>VR mods, menus &amp; tools</p>
+        <div class="row"><span class="ext">APK</span>menu-v4.apk<small>48 MB</small></div>
+        <div class="row"><span class="ext">ZIP</span>cosmetics-pack.zip<small>12 MB</small></div>
+        <div class="row"><span class="ext" style="background:var(--b3)">↗</span>Join the Discord</div>
+        <div class="row"><span class="ext" style="background:#ff3b3b;color:#fff">▶</span>YouTube</div>
+      </div>
+      <div class="ping">⬇ menu-v4.apk</div>
+      <div class="ping p2">🔗 link copied</div>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <div class="eyebrow">How it works</div>
+    <h2 class="title">Live in a few minutes.</h2>
+    <ol class="steps" style="padding:0">
+      <li style="--c:var(--b1)"><h3>Build your page</h3><p>Use the page maker: name, bio, links, look. You see it as you type.</p></li>
+      <li style="--c:var(--b2)"><h3>Upload your files</h3><p>Put builds in a GitHub Release. Free, fast, and download counts are tracked for you.</p></li>
+      <li style="--c:var(--b3)"><h3>Publish &amp; share</h3><p>Paste your page into <code>pages.json</code> on GitHub. One link, ready to pin everywhere.</p></li>
+    </ol>
+  </section>
+
+  <section class="block" id="features">
+    <div class="eyebrow">What you get</div>
+    <h2 class="title">Small page. Lots inside.</h2>
+    <div class="grid3">
+      <div class="card"><div class="chip" style="--c:var(--b1)"></div><h3>File downloads</h3><p>APKs, zips and tools served straight from GitHub Releases, with no size games.</p></div>
+      <div class="card"><div class="chip" style="--c:var(--b2)"></div><h3>Live download counts</h3><p>Real numbers pulled from GitHub every time someone opens your page.</p></div>
+      <div class="card"><div class="chip" style="--c:var(--b3)"></div><h3>Unlock links</h3><p>Optionally ask visitors to check out your channel before your downloads appear.</p></div>
+      <div class="card"><div class="chip" style="--c:var(--b4)"></div><h3>Page maker</h3><p>Fill in a form, watch your page update beside it, copy the result.</p></div>
+      <div class="card"><div class="chip" style="--c:var(--b5)"></div><h3>Themes &amp; colors</h3><p>Four themes, any accent color, a photo or emoji avatar.</p></div>
+      <div class="card"><div class="chip" style="--c:var(--b1)"></div><h3>Free hosting</h3><p>Runs on GitHub Pages. No server, no bill, nothing to keep running.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="top">
+    <div class="eyebrow">Pages</div>
+    <h2 class="title">On bands right now.</h2>
+    <div class="board" id="top-list"><div class="empty">Loading…</div></div>
+    <p style="margin-top:16px"><a href="pages.html" class="btn-ghost">See all pages →</a></p>
+  </section>
+
+  <section class="block" id="plans">
+    <div class="eyebrow">Plans</div>
+    <h2 class="title">Free does most of it.</h2>
+    <div class="plans">
+      <div class="card plan">
+        <h3>Free</h3>
+        <p class="price">$0 <small>forever</small></p>
+        <ul>
+          <li>Your own page &amp; short link</li>
+          <li>Unlimited links &amp; release downloads</li>
+          <li>All four themes &amp; any accent color</li>
+          <li>Unlock links &amp; live download counts</li>
+        </ul>
+        <a class="btn-ghost" href="editor.html" style="width:100%;padding:12px">Make a page</a>
+      </div>
+      <div class="card plan featured">
+        <span class="tag">Plus</span>
+        <h3>Plus</h3>
+        <p class="price"><span id="plus-price">$5</span> <small>one-time</small></p>
+        <ul>
+          <li>Plus badge on your page</li>
+          <li>Pinned to the top of the page list</li>
+          <li>Custom CSS for your page</li>
+          <li>Supports the site</li>
+        </ul>
+        <a class="btn" id="plus-btn" href="https://ko-fi.com/brteam" target="_blank" rel="noopener" style="width:100%">Get Plus on Ko-fi</a>
+        <p class="muted" style="font-size:13px;margin:12px 0 0">Put your page name in the Ko-fi message so we know which page to upgrade.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="eyebrow">FAQ</div>
+    <h2 class="title">Questions.</h2>
+    <details class="faq"><summary>Is it free?</summary><p>Yes. Pages are hosted by GitHub Pages and files by GitHub Releases, both free.</p></details>
+    <details class="faq"><summary>How do I get my page added?</summary><p>Build it in the page maker, then either edit <code>pages.json</code> yourself (if you have access to the repo) or send the result to the site owner.</p></details>
+    <details class="faq"><summary>What can I share?</summary><p>Your own builds, mods, tools and assets. No malware, nothing you don't have the right to share. See the <a href="rules.html">rules</a>.</p></details>
+  </section>
+
+  <div class="cta">
+    <h2 class="title">Make your page.</h2>
+    <p class="lede" style="margin:0 auto">It takes a few minutes, and it's free.</p>
+    <p style="margin-top:24px"><a class="btn" href="editor.html">Open the page maker</a></p>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <a class="logo" href="./"><span class="logo-mark"><i></i><i></i><i></i></span><span data-site>bands</span></a>
+  <span>© <span id="yr"></span> <span data-site>bands</span></span>
+  <nav><a href="pages.html">All pages</a><a href="editor.html">Make a page</a><a href="rules.html">Rules</a><a data-repo href="#">GitHub</a></nav>
+</div></footer>
+<script src="common.js"></script>
+<script>
+  $('#host').textContent = (location.host + BASE).replace(/\/$/, '') + '/';
+  const f = $('#claim'), msg = $('#claim-msg');
+  getSite().then((s) => { if (s.plusUrl) $('#plus-btn').href = s.plusUrl; if (s.plusPrice) $('#plus-price').textContent = s.plusPrice; });
+  getPages().then(async (pages) => {
+    $('#s-pages').textContent = fmt(pages.length);
+    $('#s-files').textContent = fmt(pages.reduce((n, p) => n + (p.files || []).length, 0));
+    const box = $('#top-list');
+    if (!pages.length) { box.innerHTML = '<div class="empty">No pages yet — be the first.</div>'; return; }
+    box.innerHTML = pages.slice(0, 5).map(rowHtml).join('');
+    let dl = 0;
+    for (const p of pages) for (const fl of p.files || []) { const i = await assetInfo(safeUrl(fl.url)); if (i) dl += i.downloads; }
+    $('#s-dl').textContent = fmt(dl);
+  });
+  f.name.addEventListener('input', async () => {
+    f.name.value = f.name.value.replace(/[^a-z0-9_.-]/gi, '');
+    const n = f.name.value; if (!n) { msg.textContent = ''; return; }
+    const pages = await getPages();
+    const taken = pages.some((p) => p.name.toLowerCase() === n.toLowerCase());
+    msg.className = 'claim-msg ' + (taken || !NAME_RE.test(n) ? 'bad' : 'ok');
+    msg.textContent = !NAME_RE.test(n) ? '✕ 2–24 characters: letters, numbers, . _ -' : taken ? `✕ ${n} is taken` : `✓ ${n} is free`;
+  });
+  f.addEventListener('submit', (e) => { e.preventDefault(); location.href = BASE + 'editor.html' + (f.name.value ? '?name=' + encodeURIComponent(f.name.value) : ''); });
+  function rowHtml(p, i) {
+    const av = safeUrl(p.avatar) ? `<span class="mini"><img src="${esc(safeUrl(p.avatar))}" alt="" loading="lazy"></span>` : `<span class="mini">${esc(p.emoji || (p.display || p.name)[0].toUpperCase())}</span>`;
+    return `<a href="${pageUrl(p.name)}"><span class="rank">#${i + 1}</span>${av}<span><b>${esc(p.display || p.name)}</b>${p.plus ? ' <span class="plus">PLUS</span>' : ''}<br><small class="muted mono">@${esc(p.name)}</small></span>
+      <span class="v">${(p.files || []).length} files · ${(p.links || []).length} links</span></a>`;
+  }
+</script>
+</body>
+</html>

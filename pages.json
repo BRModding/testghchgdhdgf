@@ -1,0 +1,19 @@
+[
+  {
+    "name": "brmodding",
+    "display": "BR Modding",
+    "emoji": "🛠️",
+    "avatar": "https://github.com/BRModding.png",
+    "bio": "Mod menus, ADB tools and game mods. Everything's open source.",
+    "accent": "#ff7a45",
+    "theme": "ink",
+    "links": [
+      { "title": "GitHub", "url": "https://github.com/BRModding" },
+      { "title": "BRsHub", "url": "https://github.com/BRModding/BRsHub" },
+      { "title": "Moonlit V2", "url": "https://github.com/BRModding/Moonlit_V2" },
+      { "title": "StripesADB", "url": "https://github.com/BRModding/StripesADB" }
+    ],
+    "files": [],
+    "unlock": { "url": "", "label": "" }
+  }
+]

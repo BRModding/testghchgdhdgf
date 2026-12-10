@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0e0d12">
+<!-- Works out the site's base path (e.g. /testghchgdhdgf/ on GitHub Pages) so links work at any depth. -->
+<script>!function(){var h=location.hostname,s=location.pathname.split('/')[1]||'';window.BASE=/\.github\.io$/.test(h)&&s&&!/\.html$/.test(s)?'/'+s+'/':'/';document.write('<base href="'+BASE+'">')}()</script>
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css">
+<title>bands</title>
+</head>
+<body class="profile theme-ink">
+<!-- GitHub Pages serves this file (as 404.html) for any unknown address, so /name shows that person's page. -->
+<main class="pf" id="pf"><p class="pf-empty">Loading…</p></main>
+<footer class="pf-foot" style="padding-bottom:40px"><a href="./">Get your own <span data-site>bands</span> page</a></footer>
+<div class="toast" id="toast" hidden></div>
+<script src="common.js"></script>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search).get('u');
+  const name = decodeURIComponent(q || location.pathname.slice(BASE.length).replace(/\/+$/, ''));
+  const [site, pages] = await Promise.all([getSite(), getPages()]);
+  const p = pages.find((x) => x.name.toLowerCase() === name.toLowerCase());
+  if (!p) {
+    document.title = `Not found · ${site.name}`;
+    $('#pf').innerHTML = `<div style="text-align:center;padding-top:12vh">
+      <div class="logo-mark" style="width:60px;margin:0 auto 24px;gap:8px"><i style="height:12px"></i><i style="height:12px"></i><i style="height:12px"></i></div>
+      <h1 class="big" style="font-size:48px">404</h1>
+      <p class="lede" style="margin:0 auto 28px">${NAME_RE.test(name) ? `@${esc(name)} is unclaimed — it could be yours.` : 'Nothing here.'}</p>
+      <a class="btn" href="editor.html${NAME_RE.test(name) ? '?name=' + encodeURIComponent(name) : ''}">Make this page</a>
+      <a class="btn-ghost" style="padding:12px 18px" href="./">Home</a></div>`;
+    return;
+  }
+  document.title = `${p.display || p.name} · ${site.name}`;
+  applyTheme(document.body, p);
+  $('#pf').innerHTML = renderProfile(p);
+  if (p.plus) {
+    $('.pf-handle').insertAdjacentHTML('afterend', '<div class="badges"><span class="badge badge-premium">Plus</span></div>');
+    if (p.css) { const st = document.createElement('style'); st.textContent = String(p.css).replace(/<\/?style/gi, ''); document.head.append(st); }
+  }
+  hydrateFiles($('#pf'), p);
+
+  const gate = $('#gate'); if (!gate) return;
+  const key = 'unlocked:' + p.name;
+  const open = () => { gate.hidden = true; $('#gated').hidden = false; };
+  try { if (localStorage.getItem(key)) return open(); } catch {}
+  $('#gate-btn').addEventListener('click', () => {
+    $('#gate-wait').hidden = false;
+    setTimeout(() => { try { localStorage.setItem(key, '1'); } catch {} open(); toast('Unlocked'); }, 4000);
+  });
+})();
+</script>
+</body>
+</html>

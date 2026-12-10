@@ -19,7 +19,7 @@ const CFG = {
   freeLinks: 12,
   premiumLinks: 50,
   discordUrl: process.env.DISCORD_URL || '#',
-  premiumUrl: process.env.PREMIUM_URL || '', // e.g. a Stripe/Ko-fi payment link
+  premiumUrl: process.env.PREMIUM_URL || 'https://ko-fi.com/brteam', // e.g. a Stripe/Ko-fi payment link
   plusPrice: process.env.PLUS_PRICE || '$5',
   secureCookies: process.env.SECURE_COOKIES === '1',
 };

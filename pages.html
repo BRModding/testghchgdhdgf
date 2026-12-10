@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0e0d12">
+<!-- Works out the site's base path (e.g. /testghchgdhdgf/ on GitHub Pages) so links work at any depth. -->
+<script>!function(){var h=location.hostname,s=location.pathname.split('/')[1]||'';window.BASE=/\.github\.io$/.test(h)&&s&&!/\.html$/.test(s)?'/'+s+'/':'/';document.write('<base href="'+BASE+'">')}()</script>
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css">
+<title>All pages · bands</title>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="./"><span class="logo-mark"><i></i><i></i><i></i></span><span data-site>bands</span></a>
+  <nav class="nav-links">
+    <a href="pages.html">All pages</a>
+    <a class="hide-sm" href="./#plans">Plus</a>
+    <a class="hide-sm" data-discord href="#" target="_blank" rel="noopener">Discord</a>
+    <a class="btn-sm" href="editor.html">Make a page</a>
+  </nav>
+</div></header>
+<main class="wrap" style="max-width:760px">
+  <section class="block" style="padding-top:50px">
+    <div class="eyebrow">Directory</div>
+    <h2 class="title">Every page.</h2>
+    <input class="input" id="q" placeholder="Search pages…" style="margin-top:10px">
+    <div class="board" id="board"><div class="empty">Loading…</div></div>
+  </section>
+</main>
+<footer class="site"><div class="wrap">
+  <a class="logo" href="./"><span class="logo-mark"><i></i><i></i><i></i></span><span data-site>bands</span></a>
+  <span>© <span id="yr"></span> <span data-site>bands</span></span>
+  <nav><a href="pages.html">All pages</a><a href="editor.html">Make a page</a><a href="rules.html">Rules</a><a data-repo href="#">GitHub</a></nav>
+</div></footer>
+<script src="common.js"></script>
+<script>
+  let all = [];
+  const draw = () => {
+    const q = $('#q').value.toLowerCase();
+    const rows = all.filter((p) => !q || (p.name + ' ' + (p.display || '') + ' ' + (p.bio || '')).toLowerCase().includes(q));
+    $('#board').innerHTML = rows.map((p) => {
+      const av = safeUrl(p.avatar) ? `<span class="mini"><img src="${esc(safeUrl(p.avatar))}" alt="" loading="lazy"></span>` : `<span class="mini">${esc(p.emoji || (p.display || p.name)[0].toUpperCase())}</span>`;
+      return `<a href="${pageUrl(p.name)}">${av}<span><b>${esc(p.display || p.name)}</b>${p.plus ? ' <span class="plus">PLUS</span>' : ''}<br><small class="muted">${esc(p.bio || '@' + p.name)}</small></span>
+        <span class="v">${(p.files || []).length} files</span></a>`;
+    }).join('') || '<div class="empty">No pages match.</div>';
+  };
+  getPages().then((p) => { all = [...p].sort((a, b) => (!!b.plus - !!a.plus) || a.name.localeCompare(b.name)); draw(); });
+  $('#q').addEventListener('input', draw);
+</script>
+</body>
+</html>
