@@ -39,6 +39,19 @@ async function getPages() {
   return _pages;
 }
 
+// roles set by the site owner in pages.json, e.g. "roles": ["owner", "vip"]
+const ROLES = { owner: '👑 Owner', admin: '🛡️ Admin', vip: '💎 VIP', mod: '🔧 Mod', verified: '✓ Verified' };
+function roleList(p) {
+  const r = (Array.isArray(p.roles) ? p.roles : []).map((x) => String(x).toLowerCase()).filter((x) => x);
+  if (p.plus && !r.includes('plus')) r.push('plus');
+  return r;
+}
+function roleBadges(p) {
+  const r = roleList(p); if (!r.length) return '';
+  return `<div class="badges">${r.map((x) => `<span class="badge role-${esc(x.replace(/[^a-z0-9-]/g, ''))}">${esc(ROLES[x] || (x === 'plus' ? 'Plus' : x))}</span>`).join('')}</div>`;
+}
+const roleTags = (p) => roleList(p).map((x) => ` <span class="plus role-${esc(x.replace(/[^a-z0-9-]/g, ''))}">${esc(x === 'plus' ? 'PLUS' : x.toUpperCase())}</span>`).join('');
+
 // GitHub release assets: /owner/repo/releases/download/<tag>/<file> or /releases/latest/download/<file>
 const releaseCache = new Map();
 function parseRelease(url) {
@@ -99,6 +112,7 @@ function renderProfile(p, { preview = false } = {}) {
     ${avatar ? `<img class="pf-avatar" src="${esc(avatar)}" alt="" data-fallback="${esc(p.emoji || name[0].toUpperCase())}">` : `<div class="pf-avatar pf-avatar--txt">${esc(p.emoji || name[0].toUpperCase())}</div>`}
     <h1>${esc(name)}</h1><p class="pf-handle">@${esc(p.name || 'yourname')}</p>
     ${p.bio ? `<p class="pf-bio">${esc(p.bio)}</p>` : ''}
+    ${roleBadges(p)}
     <p class="pf-views" data-total hidden><span class="dot"></span><span></span></p>
   </header>
   ${gate && !preview ? `<div class="gate" id="gate"><p>🔒 Visit the link below to unlock this page.</p>

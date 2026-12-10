@@ -159,7 +159,7 @@
   f.addEventListener('submit', (e) => { e.preventDefault(); location.href = BASE + 'editor.html' + (f.name.value ? '?name=' + encodeURIComponent(f.name.value) : ''); });
   function rowHtml(p, i) {
     const av = safeUrl(p.avatar) ? `<span class="mini"><img src="${esc(safeUrl(p.avatar))}" alt="" loading="lazy"></span>` : `<span class="mini">${esc(p.emoji || (p.display || p.name)[0].toUpperCase())}</span>`;
-    return `<a href="${pageUrl(p.name)}"><span class="rank">#${i + 1}</span>${av}<span><b>${esc(p.display || p.name)}</b>${p.plus ? ' <span class="plus">PLUS</span>' : ''}<br><small class="muted mono">@${esc(p.name)}</small></span>
+    return `<a href="${pageUrl(p.name)}"><span class="rank">#${i + 1}</span>${av}<span><b>${esc(p.display || p.name)}</b>${roleTags(p)}<br><small class="muted mono">@${esc(p.name)}</small></span>
       <span class="v">${(p.files || []).length} files · ${(p.links || []).length} links</span></a>`;
   }
 </script>

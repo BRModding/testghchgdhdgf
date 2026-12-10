@@ -39,11 +39,11 @@
     const rows = all.filter((p) => !q || (p.name + ' ' + (p.display || '') + ' ' + (p.bio || '')).toLowerCase().includes(q));
     $('#board').innerHTML = rows.map((p) => {
       const av = safeUrl(p.avatar) ? `<span class="mini"><img src="${esc(safeUrl(p.avatar))}" alt="" loading="lazy"></span>` : `<span class="mini">${esc(p.emoji || (p.display || p.name)[0].toUpperCase())}</span>`;
-      return `<a href="${pageUrl(p.name)}">${av}<span><b>${esc(p.display || p.name)}</b>${p.plus ? ' <span class="plus">PLUS</span>' : ''}<br><small class="muted">${esc(p.bio || '@' + p.name)}</small></span>
+      return `<a href="${pageUrl(p.name)}">${av}<span><b>${esc(p.display || p.name)}</b>${roleTags(p)}<br><small class="muted">${esc(p.bio || '@' + p.name)}</small></span>
         <span class="v">${(p.files || []).length} files</span></a>`;
     }).join('') || '<div class="empty">No pages match.</div>';
   };
-  getPages().then((p) => { all = [...p].sort((a, b) => (!!b.plus - !!a.plus) || a.name.localeCompare(b.name)); draw(); });
+  getPages().then((p) => { all = [...p].sort((a, b) => (roleList(b).includes('owner') - roleList(a).includes('owner')) || (!!b.plus - !!a.plus) || a.name.localeCompare(b.name)); draw(); });
   $('#q').addEventListener('input', draw);
 </script>
 </body>

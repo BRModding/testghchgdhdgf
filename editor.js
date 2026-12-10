@@ -17,6 +17,7 @@ function clean(p) {
     unlock: { url: safeUrl(p.unlock?.url), label: (p.unlock?.label || '').trim() },
   };
   if (original?.plus) { out.plus = true; if (original.css) out.css = original.css; } // keep Plus perks set by the owner
+  if (original?.roles?.length) out.roles = original.roles; // roles are set by the site owner, kept on edit
   for (const k of ['display', 'emoji', 'avatar', 'bio']) if (!out[k]) delete out[k];
   if (!out.unlock.url) delete out.unlock;
   return out;

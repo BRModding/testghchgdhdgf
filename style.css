@@ -256,3 +256,14 @@ body.profile { min-height: 100vh; }
 .claim > span > span { direction: ltr; unicode-bidi: embed; }
 .claim input { min-width: 110px; }
 .claim .btn { white-space: nowrap; flex: none; }
+
+/* role badges */
+.badge.role-owner { background: linear-gradient(90deg, #ffd166, #ff9f1c); color: #2a1a00; border-color: transparent; font-weight: 700; }
+.badge.role-admin { background: #ff5d8f; color: #2a0012; border-color: transparent; font-weight: 700; }
+.badge.role-vip { background: linear-gradient(90deg, #b388ff, #7bdff2); color: #160c2a; border-color: transparent; font-weight: 700; }
+.badge.role-mod { color: var(--b3); border-color: var(--b3); }
+.badge.role-verified { color: var(--b5); border-color: var(--b5); }
+.badge.role-plus { background: var(--b4); color: #160c2a; border-color: transparent; font-weight: 700; }
+.plus.role-owner { background: #ffd166; color: #2a1a00; }
+.plus.role-vip { background: linear-gradient(90deg, #b388ff, #7bdff2); }
+.plus.role-admin { background: #ff5d8f; color: #2a0012; }

@@ -34,7 +34,6 @@
   applyTheme(document.body, p);
   $('#pf').innerHTML = renderProfile(p);
   if (p.plus) {
-    $('.pf-handle').insertAdjacentHTML('afterend', '<div class="badges"><span class="badge badge-premium">Plus</span></div>');
     if (p.css) { const st = document.createElement('style'); st.textContent = String(p.css).replace(/<\/?style/gi, ''); document.head.append(st); }
   }
   hydrateFiles($('#pf'), p);
