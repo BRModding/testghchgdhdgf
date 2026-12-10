@@ -27,13 +27,13 @@ const pageUrl = (name) => BASE + encodeURIComponent(name);
 // ---- data ----
 let _site, _pages;
 async function getSite() {
-  if (!_site) _site = await fetch(BASE + 'site.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({}));
+  if (!_site) _site = await fetch(BASE + 'site.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).catch(() => ({}));
   _site.name ||= 'bands';
   return _site;
 }
 async function getPages() {
   if (!_pages) {
-    const raw = await fetch(BASE + 'pages.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => []);
+    const raw = await fetch(BASE + 'pages.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).catch(() => []);
     _pages = (Array.isArray(raw) ? raw : []).filter((p) => p && NAME_RE.test(p.name || ''));
   }
   return _pages;
